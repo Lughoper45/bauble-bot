@@ -14,7 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      products: {
+        Row: {
+          affiliate_url: string
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_trending: boolean | null
+          last_synced: string | null
+          price_cad: number
+          rating: number | null
+          review_count: number | null
+          score: number | null
+          ships_canada: boolean | null
+          source: Database["public"]["Enums"]["product_source"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          affiliate_url: string
+          category: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_trending?: boolean | null
+          last_synced?: string | null
+          price_cad: number
+          rating?: number | null
+          review_count?: number | null
+          score?: number | null
+          ships_canada?: boolean | null
+          source: Database["public"]["Enums"]["product_source"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          affiliate_url?: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_trending?: boolean | null
+          last_synced?: string | null
+          price_cad?: number
+          rating?: number | null
+          review_count?: number | null
+          score?: number | null
+          ships_canada?: boolean | null
+          source?: Database["public"]["Enums"]["product_source"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +79,12 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      product_source:
+        | "amazon"
+        | "aliexpress"
+        | "etsy"
+        | "shareasale"
+        | "clickbank"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +211,14 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      product_source: [
+        "amazon",
+        "aliexpress",
+        "etsy",
+        "shareasale",
+        "clickbank",
+      ],
+    },
   },
 } as const
