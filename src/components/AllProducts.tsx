@@ -1,0 +1,30 @@
+import { mockProducts } from "@/lib/mockData";
+import ProductCard from "./ProductCard";
+
+const AllProducts = () => {
+  const sorted = [...mockProducts].sort((a, b) => b.score - a.score);
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="text-center mb-10">
+        <p className="text-xs font-body font-semibold tracking-[0.2em] uppercase text-primary mb-2">
+          AI-Scored & Ranked
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
+          Top Rated Finds
+        </h2>
+        <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto">
+          Every piece is scored on quality, reviews, price, and image clarity. Only the best make the cut.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {sorted.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default AllProducts;
