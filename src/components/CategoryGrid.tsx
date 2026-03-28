@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { categories, getCategoryImage } from "@/lib/mockData";
 
 const CategoryGrid = () => {
@@ -14,9 +15,9 @@ const CategoryGrid = () => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {categories.map((cat) => (
-          <a
+          <Link
             key={cat.slug}
-            href={`#${cat.slug}`}
+            to={`/category/${cat.slug}`}
             className="group relative rounded-xl overflow-hidden aspect-[3/4] bg-muted"
           >
             <img
@@ -34,7 +35,7 @@ const CategoryGrid = () => {
                 {cat.name}
               </span>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
