@@ -26,6 +26,7 @@ export const categories = [
   { name: "Earrings", slug: "earrings", emoji: "✨" },
   { name: "Bracelets", slug: "bracelets", emoji: "⭐" },
   { name: "Watches", slug: "watches", emoji: "⌚" },
+  { name: "Anklets", slug: "anklets", emoji: "💫" },
   { name: "Sets", slug: "sets", emoji: "🎁" },
 ];
 
