@@ -30,7 +30,9 @@ const CategoryGrid = () => {
             />
             <div className="absolute inset-0" style={{ background: "var(--warm-overlay)" }} />
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-5">
-              <span className="text-2xl mb-1">{cat.emoji}</span>
+              <span className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/80 text-xs font-semibold text-foreground">
+                {cat.label}
+              </span>
               <span className="font-display text-sm font-semibold text-foreground">
                 {cat.name}
               </span>

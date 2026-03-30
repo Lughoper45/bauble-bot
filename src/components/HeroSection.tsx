@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-jewelry.jpg";
 
 const HeroSection = () => {
@@ -34,6 +35,12 @@ const HeroSection = () => {
             >
               Shop Trending
             </a>
+            <Link
+              to="/deals"
+              className="inline-flex items-center rounded-full bg-primary-foreground px-6 py-3 text-sm font-medium text-foreground shadow-elevated transition-colors hover:bg-primary-foreground/90"
+            >
+              View Demo Deals
+            </Link>
             <a
               href="#categories"
               className="inline-flex items-center px-6 py-3 bg-primary-foreground/10 backdrop-blur-sm text-primary-foreground font-body font-medium text-sm rounded-full border border-primary-foreground/20 hover:bg-primary-foreground/20 transition-colors"

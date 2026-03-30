@@ -6,7 +6,7 @@ const AllProducts = () => {
   const { data: products, isLoading } = useProducts();
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <section id="all" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
       <div className="text-center mb-10">
         <p className="text-xs font-body font-semibold tracking-[0.2em] uppercase text-primary mb-2">
           AI-Scored & Ranked

@@ -1,4 +1,4 @@
-import { Search, ShoppingBag, Menu } from "lucide-react";
+import { Search, Gem, Menu } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -6,31 +6,35 @@ const navLinks = [
   { label: "Rings", to: "/category/rings" },
   { label: "Necklaces", to: "/category/necklaces" },
   { label: "Earrings", to: "/category/earrings" },
-  { label: "Bracelets", to: "/category/bracelets" },
-  { label: "Watches", to: "/category/watches" },
+  { label: "Deals", to: "/deals" },
+  { label: "Admin", to: "/admin" },
 ];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <span className="text-2xl">💎</span>
-            <span className="font-display text-xl font-semibold tracking-tight text-foreground">
-              Sheikha
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-foreground">
+              <Gem className="h-4 w-4" />
             </span>
-            <span className="text-xs font-body text-muted-foreground">.ca</span>
+            <div className="flex items-end gap-1">
+              <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+                Sheikha
+              </span>
+              <span className="text-xs font-body text-muted-foreground">.ca</span>
+            </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
+                className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary"
               >
                 {link.label}
               </Link>
@@ -38,29 +42,30 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="p-2 rounded-full hover:bg-secondary transition-colors" aria-label="Search">
-              <Search className="w-4 h-4 text-muted-foreground" />
-            </button>
-            <button className="p-2 rounded-full hover:bg-secondary transition-colors" aria-label="Wishlist">
-              <ShoppingBag className="w-4 h-4 text-muted-foreground" />
-            </button>
+            <Link
+              to="/search"
+              className="rounded-full p-2 transition-colors hover:bg-secondary"
+              aria-label="Search"
+            >
+              <Search className="h-4 w-4 text-muted-foreground" />
+            </Link>
             <button
-              className="md:hidden p-2 rounded-full hover:bg-secondary transition-colors"
+              className="rounded-full p-2 transition-colors hover:bg-secondary md:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menu"
             >
-              <Menu className="w-4 h-4 text-muted-foreground" />
+              <Menu className="h-4 w-4 text-muted-foreground" />
             </button>
           </div>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden pb-4 border-t border-border pt-3 flex flex-col gap-2">
+          <div className="flex flex-col gap-2 border-t border-border pb-4 pt-3 md:hidden">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="text-sm font-medium text-muted-foreground hover:text-primary px-2 py-1.5 rounded transition-colors"
+                className="rounded px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}

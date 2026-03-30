@@ -14,17 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      click_events: {
+        Row: {
+          clicked_at: string
+          id: string
+          ip_hash: string | null
+          product_id: string | null
+          referrer: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          clicked_at?: string
+          id?: string
+          ip_hash?: string | null
+          product_id?: string | null
+          referrer?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          clicked_at?: string
+          id?: string
+          ip_hash?: string | null
+          product_id?: string | null
+          referrer?: string | null
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "click_events_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
+          ai_description: string | null
           affiliate_url: string
           category: string
+          commission_rate: number | null
           created_at: string
           description: string | null
           id: string
           image_url: string | null
           is_trending: boolean | null
           last_synced: string | null
+          long_shipping: boolean | null
           price_cad: number
+          raw_description: string | null
           rating: number | null
           review_count: number | null
           score: number | null
@@ -34,15 +73,19 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          ai_description?: string | null
           affiliate_url: string
           category: string
+          commission_rate?: number | null
           created_at?: string
           description?: string | null
           id?: string
           image_url?: string | null
           is_trending?: boolean | null
           last_synced?: string | null
+          long_shipping?: boolean | null
           price_cad: number
+          raw_description?: string | null
           rating?: number | null
           review_count?: number | null
           score?: number | null
@@ -52,15 +95,19 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          ai_description?: string | null
           affiliate_url?: string
           category?: string
+          commission_rate?: number | null
           created_at?: string
           description?: string | null
           id?: string
           image_url?: string | null
           is_trending?: boolean | null
           last_synced?: string | null
+          long_shipping?: boolean | null
           price_cad?: number
+          raw_description?: string | null
           rating?: number | null
           review_count?: number | null
           score?: number | null
